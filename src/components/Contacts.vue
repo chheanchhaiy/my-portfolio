@@ -25,11 +25,11 @@
                             <h5>Instagram</h5>
 
                             <a
-                                href="https://www.instagram.com/ccccccjjgggggjbvhc?igsh=MW94eG9oamdneTc4Zg%3D%3D&utm_source=qr"
+                                href="https://www.instagram.com/ihssm_plmal?igsh=MW94eG9oamdneTc4Zg%3D%3D&utm_source=qr"
                                 target="_blank"
                                 class="contact-link"
                             >
-                                ccccccjjgggggjbvhc
+                                ihssm_plmal
                             </a>
                         </div>
 
