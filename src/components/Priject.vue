@@ -14,7 +14,7 @@
         <button
           v-for="cat in categories"
           :key="cat.value"
-          class="btn me-2"
+          class="btn me-2 mb-2"
           :class="activeCategory === cat.value ? 'btn-danger' : 'btn-outline-light'"
           @click="activeCategory = cat.value"
         >
@@ -30,7 +30,17 @@
           class="col-lg-4 col-md-6"
         >
           <div class="card project-card h-100">
-            <img :src="project.image" class="card-img-top" :alt="project.title" />
+
+            <!-- Image if it exists, otherwise a placeholder (for UX/UI) -->
+            <img
+              v-if="project.image"
+              :src="project.image"
+              class="card-img-top"
+              :alt="project.title"
+            />
+            <div v-else class="card-img-top no-image">
+              <span>UX/UI</span>
+            </div>
 
             <div class="card-body d-flex flex-column">
               <h4>{{ project.title }}</h4>
@@ -49,6 +59,7 @@
 
               <!-- Button always at the bottom -->
               <div class="mt-auto">
+                <!-- Web or UX/UI: opens the link -->
                 <a
                   v-if="project.link"
                   :href="project.link"
@@ -56,11 +67,12 @@
                   rel="noopener"
                   class="btn btn-outline-light"
                 >
-                  Live Demo
+                  {{ project.category === 'uxui' ? 'View Figma' : 'Live Demo' }}
                 </a>
 
+                <!-- Adobe: opens the big image -->
                 <a
-                  v-else
+                  v-else-if="project.image"
                   :href="project.image"
                   target="_blank"
                   rel="noopener"
@@ -92,13 +104,13 @@ import dis2Img from '../assets/images/Untitled-pmt copy.jpg'
 import drinkImg from '../assets/images/Untitled-1 copy.jpg'
 import cvImg from '../assets/images/mycv-01.jpg'
 import cardImg from '../assets/images/BackupIdCard.jpg'
-// TODO: replace with screenshots of your websites
-import alumniImg from '../assets/images/profile1.jpg'
-import moderfactory from '../assets/images/logoweb.jpg';
+import moderfactory from '../assets/images/logoweb.jpg'
 import tompormit from '../assets/images/logo tompor mith-DWU64gCK.png'
+
 const categories = [
   { label: 'All', value: 'all' },
   { label: 'Web', value: 'web' },
+  { label: 'UX/UI', value: 'uxui' },
   { label: 'Adobe', value: 'adobe' },
 ]
 
@@ -111,7 +123,7 @@ const projects = [
     title: 'Alumni Website',
     description:
       'Alumni website built by a team for sharing student and alumni projects. I designed the UX/UI.',
-    image: tompormit, // replace with a screenshot of the site
+    image: tompormit,
     category: 'web',
     tags: ['UX/UI', 'Vue', 'Bootstrap', 'CSS'],
     link: 'https://tompor-mith.vercel.app/welcome',
@@ -121,11 +133,32 @@ const projects = [
     title: 'Modern Factory System',
     description:
       'A factory management system built by a team. I developed the Employee module with Node.js, covering leave requests (submit, edit, cancel) and leave history.',
-    image: moderfactory , // replace with a screenshot of the system
+    image: moderfactory,
     category: 'web',
     tags: ['HTML', 'CSS', 'JS', 'Vue', 'Node.js', 'MySql'],
     link: 'https://novakamm.factory.work.gd/',
   },
+
+  // ---------- UX/UI (no image, only a Figma link) ----------
+  {
+    id: 9,
+    title: 'Store managment Website Design',
+    description: 'UX/UI design of the Store managment website, including wireframes and prototype.',
+    image: null,
+    category: 'uxui',
+    tags: ['Figma', 'UX/UI'],
+    link: 'https://www.figma.com/design/pX2Itsfc6fRU8izcsd3Xxs/Untitled?node-id=123-22465&t=IRrnVLNr3VLRNuxT-1', // paste your Figma link
+  },
+  // Copy this block to add more UX/UI projects:
+  // {
+  //   id: 10,
+  //   title: 'Project name',
+  //   description: 'Short description.',
+  //   image: null,
+  //   category: 'uxui',
+  //   tags: ['Figma', 'Mobile App'],
+  //   link: 'https://www.figma.com/design/...',
+  // },
 
   // ---------- ADOBE ----------
   {
@@ -198,5 +231,17 @@ const filteredProjects = computed(() => {
 .project-card .card-img-top {
   height: 220px;
   object-fit: cover;
+}
+
+/* Placeholder for projects without an image (UX/UI) */
+.project-card .no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dc3545, #6f42c1);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 </style>
