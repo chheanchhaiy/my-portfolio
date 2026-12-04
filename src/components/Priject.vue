@@ -98,7 +98,7 @@
 import { ref, computed } from 'vue'
 
 // Images (the name must match the file in src/assets/images exactly)
-import kfcImg from '../assets/images/kfc.jpg'
+import coffee from '../assets/images/Coffee Poster.jpg';
 import disImg from '../assets/images/posterPromtion.jpg'
 import dis2Img from '../assets/images/Untitled-pmt copy.jpg'
 import drinkImg from '../assets/images/Untitled-1 copy.jpg'
@@ -163,9 +163,9 @@ const projects = [
   // ---------- ADOBE ----------
   {
     id: 2,
-    title: 'KFC Poster',
+    title: 'coffee Poster',
     description: 'Poster design made with Photoshop.',
-    image: kfcImg,
+    image: coffee,
     category: 'adobe',
     tags: ['Photoshop'],
     link: null,
